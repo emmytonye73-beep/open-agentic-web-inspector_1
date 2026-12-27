@@ -1,0 +1,19 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "open_agentic_web_inspector",
+      "front_man": "inspector_frontman",
+      "aliases": [
+        "open_agentic_web_inspector",
+        "inspector_frontman"
+      ],
+      "url": "https://inspector.example.com/open_agentic_web_inspector"
+    }
+  ],
+  "imports": [],
+  "site": "https://inspector.example.com",
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

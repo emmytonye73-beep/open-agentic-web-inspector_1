@@ -1,0 +1,2 @@
+{ "name": "open-agentic-web-inspector", "version": "1.0.0", "private": true, "bin": { "oaw-check": "cli/oaw-check.mjs" }, "type": "module",
+  "scripts": { "test": "node --test tests/checks.test.mjs tests/cli.test.mjs && node scripts-polish-lint.mjs", "serve": "node scripts-serve.mjs site 8080", "prepare:deploy": "node scripts-prepare-deploy.mjs" } }

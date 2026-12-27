@@ -1,0 +1,12 @@
+name: Open Agentic Web check
+description: Check an agentic website or build folder against the open agentic web spec (conformance, CORS, security).
+branding: { icon: shield, color: blue }
+inputs:
+  target: { description: URL or folder to check, required: true }
+  fail-on: { description: "fail | warn | never", default: fail }
+  min-score: { description: Minimum score 0-100, default: "0" }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: node "${{ github.action_path }}/cli/oaw-check.mjs" "${{ inputs.target }}" --fail-on "${{ inputs.fail-on }}" --min-score "${{ inputs.min-score }}"

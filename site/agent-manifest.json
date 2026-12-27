@@ -1,0 +1,68 @@
+{
+  "brand": "Open Agentic Web Inspector",
+  "networks": [
+    {
+      "name": "open_agentic_web_inspector",
+      "front_man": "inspector_frontman",
+      "hocon": "./open_agentic_web_inspector.network.json",
+      "description": "Entry assistant for the Open Agentic Web Inspector. Loads a target site's bundle, explains conformance and security findings, highlights graph nodes, and stages consented peer probes.",
+      "tags": [
+        "deployed",
+        "nsdeploy"
+      ],
+      "sample_queries": [
+        "Inspect https://example.com/ and tell me what blocks conformance.",
+        "Which findings are security problems, and how do I fix them?",
+        "Suggest three safe probe prompts for the loaded site."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Public agent sites are reachable like web pages; credentials and capabilities do not transfer."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_agentic_web_inspector",
+    "front_man": "inspector_frontman",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0ea5e9"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_agentic_web_inspector",
+        "front_man": "inspector_frontman",
+        "aliases": [
+          "open_agentic_web_inspector",
+          "inspector_frontman"
+        ],
+        "url": "https://inspector.example.com/open_agentic_web_inspector"
+      }
+    ],
+    "imports": [],
+    "site": "https://inspector.example.com",
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

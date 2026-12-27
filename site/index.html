@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Agentic Web Inspector</title>
+  <meta name="description" content="Inspect any open agentic website: conformance, security, agent graph and consented peer probes, all in your browser." />
+  <meta name="theme-color" content="#f5f7fa" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Open Agentic Web Inspector" />
+  <meta property="og:description" content="30 checks for conformance, CORS and security, an agent graph, and consented peer probes. Runs in your browser." />
+  <meta property="og:image" content="./og-image.png" />
+  <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Open Agentic Web Inspector" />
+  <meta name="twitter:image" content="./og-image.png" />
+  <link rel="agent-manifest" type="application/json" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="bar wrap">
+    <a class="wordmark" href="./">Agentic Web Inspector</a>
+    <nav aria-label="Page"><a href="#agent">Ask the agent</a><a href="./agent-manifest.json">Manifest</a></nav>
+  </header>
+
+  <section class="hero wrap">
+    <h1>Is your agentic site ready for the open web?</h1>
+    <p class="lead">Paste its address. I read its manifest and agent network the way another agent would, then tell you what to fix and why it matters.</p>
+    <form class="check" id="inspect-form">
+      <label class="sr" for="target-url">Site address</label>
+      <input id="target-url" type="url" required placeholder="https://your-site.example/" autocomplete="url" />
+      <button type="submit" class="primary">Check this site</button>
+    </form>
+    <p class="alt">No site handy? Try <button type="button" class="linklike" data-demo="good">one that passes</button> or <button type="button" class="linklike" data-demo="faulty">one with deliberate faults</button>. You can also <button type="button" class="linklike" id="inspect-self">check this site</button>.</p>
+    <p class="status" id="inspect-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <main class="wrap layout">
+    <section id="results" class="results" aria-label="Results">
+      <div class="verdict" id="verdict" role="status">
+        <p class="verdict-text" id="verdict-text">Paste a site address to begin.</p>
+        <p class="verdict-sub" id="verdict-sub"></p>
+        <div class="score-bar" id="score-bar" role="img" hidden></div>
+        <p class="facts" id="verdict-facts"></p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Result views">
+        <button role="tab" id="tab-findings" data-tab="findings" aria-controls="panel-findings" aria-selected="true">What to fix <span class="tabcount" id="tab-count-findings"></span></button>
+        <button role="tab" id="tab-graph" data-tab="graph" aria-controls="panel-graph" aria-selected="false" tabindex="-1">Connections</button>
+        <button role="tab" id="tab-probe" data-tab="probe" aria-controls="panel-probe" aria-selected="false" tabindex="-1">Peer test</button>
+      </div>
+
+      <div role="tabpanel" id="panel-findings" data-panel="findings" aria-labelledby="tab-findings">
+        <div class="filters">
+          <div class="filter-row" role="group" aria-label="Show"><button type="button" class="chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="fail" aria-pressed="false">To fix</button><button type="button" class="chip" data-filter="warn" aria-pressed="false">Worth a look</button><button type="button" class="chip" data-filter="pass" aria-pressed="false">Passing</button></div>
+          <div class="filter-row" role="group" aria-label="Topic"><button type="button" class="chip" data-cat="all" aria-pressed="true">Any topic</button><button type="button" class="chip" data-cat="transport" aria-pressed="false">Connection</button><button type="button" class="chip" data-cat="manifest" aria-pressed="false">Manifest</button><button type="button" class="chip" data-cat="network" aria-pressed="false">Network</button><button type="button" class="chip" data-cat="security" aria-pressed="false">Security</button><button type="button" class="chip" data-cat="interop" aria-pressed="false">Sharing</button></div>
+        </div>
+        <div id="audit-list" class="audit"></div>
+        <div class="row"><button type="button" class="secondary small" id="copy-summary">Copy summary</button><button type="button" class="secondary small" id="export-report">Download JSON</button></div>
+        <details class="plain">
+          <summary>Cannot reach the site? Paste its files instead</summary>
+          <p class="hint">Checked on your device. Connection and CORS checks are skipped.</p>
+          <label class="hint" for="paste-manifest">agent-manifest.json</label><textarea id="paste-manifest" rows="5" spellcheck="false"></textarea>
+          <label class="hint" for="paste-network">Network JSON</label><textarea id="paste-network" rows="5" spellcheck="false"></textarea>
+          <button type="button" class="secondary" id="inspect-paste">Check pasted files</button>
+        </details>
+      </div>
+
+      <div role="tabpanel" id="panel-graph" data-panel="graph" aria-labelledby="tab-graph" hidden>
+        <p class="hint">Solid lines are agents inside the site. Dashed lines point to other sites.</p>
+        <div class="graph-wrap"><svg id="agent-graph" viewBox="0 0 600 200" role="img" aria-label="Agent network graph"></svg></div>
+        <pre class="drawer" id="node-drawer" tabindex="0"></pre>
+      </div>
+
+      <div role="tabpanel" id="panel-probe" data-panel="probe" aria-labelledby="tab-probe" hidden>
+        <h2 class="h3">Ask another site's agent a question</h2>
+        <p class="hint">I read the other site's public files, then send one question to your own AI provider using that site's instructions. The other site never sees your key. This is a simplified test: it runs the entry agent only, not its helpers or tools.</p>
+        <details class="plain" id="llm-settings">
+          <summary>Your AI provider and key</summary>
+          <div class="grid">
+            <label class="hint" for="llm-provider">Provider</label>
+            <select id="llm-provider"><option value="openrouter">OpenRouter</option><option value="custom">Other OpenAI-compatible service</option></select>
+            <label class="hint" for="llm-base-url">Service address (https)</label><input id="llm-base-url" type="url" />
+            <label class="hint" for="llm-model">Model</label><input id="llm-model" type="text" />
+            <label class="hint" for="llm-api-key">API key</label><input id="llm-api-key" type="password" autocomplete="off" />
+            <button type="button" class="secondary" id="save-llm">Save for this tab</button>
+            <p class="hint" id="llm-status">The key stays in this tab, never goes in a link, and is sent only to the service above.</p>
+          </div>
+        </details>
+        <label class="hint" for="probe-url">Other site's address</label><input id="probe-url" type="url" placeholder="https://their-site.example/" />
+        <label class="hint" for="probe-prompt">Your question</label><textarea id="probe-prompt" rows="3" placeholder="What can you help me with?"></textarea>
+        <div class="row"><button type="button" class="secondary" id="preview-probe">Preview</button><button type="button" class="danger" id="run-probe">Send the question</button></div>
+        <pre class="drawer" id="probe-trace" tabindex="0"></pre>
+      </div>
+    </section>
+
+    <aside id="agent" class="agent" aria-label="Inspector agent">
+      <h2>Ask the Inspector</h2>
+      <p class="hint" id="agent-status">Starting the agent.</p>
+      <ul class="try" aria-label="Things to ask"><li><q>Check this site and tell me what blocks it.</q></li><li><q>Which problems are security problems, and how do I fix them?</q></li></ul>
+      <div id="agent-widget"></div>
+    </aside>
+  </main>
+
+  <dialog id="probe-dialog">
+    <h3>Send this question?</h3>
+    <p id="probe-dialog-text"></p>
+    <p class="hint">Your key goes only to your AI provider. The other site receives plain page requests with no credentials.</p>
+    <div class="row end"><button type="button" class="secondary" id="probe-no">Cancel</button><button type="button" class="danger" id="probe-yes">Send</button></div>
+  </dialog>
+  <footer class="foot wrap"><p>Runs in your browser. Agent runtime by Cognizant nsdeploy, Apache-2.0.</p></footer>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

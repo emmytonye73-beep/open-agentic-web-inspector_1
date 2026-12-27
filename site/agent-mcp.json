@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "open_agentic_web_inspector",
+  "front_man": "inspector_frontman",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

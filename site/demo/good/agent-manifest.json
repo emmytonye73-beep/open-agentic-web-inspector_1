@@ -1,0 +1,8 @@
+{
+  "brand": "Demo: Coffee Helper",
+  "networks": [{ "name": "coffee_helper", "front_man": "coffee_frontman", "hocon": "./coffee_helper.network.json",
+    "description": "Answers questions about brewing coffee and suggests recipes.", "tags": ["demo"], "sample_queries": ["How do I make a flat white?"] }],
+  "llm_router": { "base_url": "https://openrouter.ai/api/v1", "mock": false, "byok_router": "https://openrouter.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "open", "deny_origins": [], "note": "Public agent sites are reachable like web pages; credentials and capabilities do not transfer." }
+}
