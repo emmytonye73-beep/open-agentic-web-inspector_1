@@ -48,11 +48,11 @@
           "open_agentic_web_inspector",
           "inspector_frontman"
         ],
-        "url": "https://inspector.example.com/open_agentic_web_inspector"
+        "url": "https://open-agentic-web-inspector1.vercel.app/open_agentic_web_inspector"
       }
     ],
     "imports": [],
-    "site": "https://inspector.example.com",
+    "site": "https://open-agentic-web-inspector1.vercel.app",
     "link_updates": {
       "mode": "browser-local"
     }
