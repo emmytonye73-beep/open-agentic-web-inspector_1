@@ -2,7 +2,7 @@
 
 A browser tool that audits any **open agentic website**: it fetches the site's `agent-manifest.json` and network JSON, runs 30+ deterministic conformance and security checks, draws the agent graph, and runs consented live probes against peer agents. It is itself an open agentic site (an agent can drive it) and passes its own checks.
 
-**Live:** `https://YOUR-SITE.vercel.app` (replace after deploy)
+**Live:** `https://open-agentic-web-inspector1.vercel.appp` (replace after deploy)
 
 ## Problem
 Open agentic sites fail quietly: a missing CORS header, a manifest in the wrong shape, an agent referencing a tool that does not exist, or a key pasted into a published file. Nothing tells the author until another site's agent breaks. The Inspector tells you in seconds, with the exact fix.
@@ -22,7 +22,7 @@ node cli/oaw-check.mjs https://your-site.example/          # live site (CORS ver
 node cli/oaw-check.mjs ./dist --fail-on warn --badge badge.svg   # build folder + README badge
 ```
 ```yaml
-- uses: YOUR-GITHUB-USER/open-agentic-web-inspector@main
+- uses: emmytonye73-beep/open-agentic-web-inspector@main
   with: { target: https://your-site.example/, fail-on: fail, min-score: 80 }
 ```
 Exit code is 1 on failures (or below `--min-score`); `--json` gives machine-readable output. Two demo targets (`site/demo/good`, `site/demo/faulty`) are one click away in the UI.
@@ -44,12 +44,12 @@ npm test               # 22 tests (checks + CLI)
 
 ## Deploy (Vercel)
 1. Push this folder to GitHub, import in Vercel, set **Output Directory = `site`** (no build command).
-2. `node scripts-prepare-deploy.mjs https://YOUR-SITE.vercel.app` and redeploy so the manifest carries your real origin.
+2. `node scripts-prepare-deploy.mjs https://open-agentic-web-inspector1.vercel.appp` and redeploy so the manifest carries your real origin.
 3. Open the live site, click **Inspect this site**: expect 0 failures.
 
 ## Rebuilding the network / runtime
 ```bash
-python -m nsdeploy open_agentic_web_inspector.hocon --static-bundle --out dist --site-url https://YOUR-SITE.vercel.app
+python -m nsdeploy open_agentic_web_inspector.hocon --static-bundle --out dist --site-url https://open-agentic-web-inspector1.vercel.appp
 ```
 The runtime also needs its browser bundle (`runtime-build`: `npm install && npm run build`); the built `ts-package/generated/` is already included in `site/runtime/`.
 
