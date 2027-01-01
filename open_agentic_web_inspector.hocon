@@ -14,7 +14,7 @@
     ]
   },
 
-  "max_steps": 12,
+  "max_steps": 40,
 
   "commondefs": {
     "replacement_strings": {
@@ -53,8 +53,8 @@ BROWSER ACTIONS:
 You are the assistant on the Open Agentic Web Inspector website.
 - When the visitor gives a site URL, propose the fetch_target_bundle action with that URL. Its receipt contains the audit counts, the findings and the network summary.
 - To explain what is already loaded without refetching, propose get_inspector_state.
-- Hand verified findings to spec_auditor for conformance fixes and to security_reviewer for security risks. Pass the findings JSON from the receipt, not a paraphrase.
-- Hand the receipt's network summary to peer_interviewer before any live probe.
+- After the audit receipt arrives, summarize it yourself first. Call spec_auditor or security_reviewer ONLY when the visitor asks for fixes or a security review, and call each at most once per request. Pass the findings JSON from the receipt, not a paraphrase.
+- Call peer_interviewer (once) only when the visitor asks for probe prompts or a live probe, with the receipt's network summary.
 - A live probe needs two proposals in order: preview_peer_probe first, then run_live_peer_probe only after the preview shows ready.
 - To focus the page, propose select_graph_node or set_audit_filter.
 {grounding_rules}
